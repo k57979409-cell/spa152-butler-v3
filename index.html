@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>152足體養生會館｜智能管家數位導航系統 V3.0</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 頂部狀態列 -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-badge">152</span>
+      <div>
+        <div class="brand-title">152足體養生會館智能管家</div>
+        <div class="brand-sub" id="hdr-meta">重愛館 ＋ 蓮潭館｜連線檢測中…</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="hdr-proxy-badge" class="pill pill-gray hidden">休假代理：關</span>
+      <span id="hdr-user-pill" class="pill pill-blue hidden"></span>
+      <button id="btn-logout" class="btn btn-ghost btn-sm hidden" onclick="logoutSession()">切換帳號</button>
+    </div>
+  </header>
+
+  <!-- 畫面 A：無密碼身份識別與綁定閘門（免 LIFF） -->
+  <main id="screen-auth" class="container auth-wrap">
+    <section class="card">
+      <div class="card-header">
+        <h2>🔐 無密碼身份驗證與綁定</h2>
+        <span id="health-pill" class="pill pill-gray">API 檢查中</span>
+      </div>
+      <p class="muted">
+        透過官方 LINE 入口開啟會自動帶入您的 LINE UID；若於平板或電腦首次開啟，請輸入已綁定之 UID，或直接使用手機號碼／師傅編號完成綁定。
+      </p>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>LINE UID（識別代碼）</span>
+          <input id="auth-uid" type="text" placeholder="例如：U123456... 或顧問測試代碼">
+        </label>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="loginWithUidInput()">進入工作台</button>
+          <button class="btn btn-outline" onclick="checkApiConnectionUI()">重新測試後端連線</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h3 class="sub-title">首次使用？立即無密碼綁定</h3>
+      <div class="form-grid two-col">
+        <label class="field">
+          <span>綁定方式</span>
+          <select id="bind-mode" onchange="toggleBindModeHint()">
+            <option value="therapist">L4 師傅（輸入師傅編號）</option>
+            <option value="phone">L1/L2/L3 闆娘・店長・櫃台（輸入手機）</option>
+          </select>
+        </label>
+        <label class="field">
+          <span id="bind-key-label">師傅編號（如 501、8）</span>
+          <input id="bind-key" type="text" placeholder="請輸入編號">
+        </label>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button class="btn btn-success" onclick="submitNoPasswordBind()">送出無密碼綁定</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h3>📡 後端系統即時狀態（GAS V3.0）</h3>
+      </div>
+      <pre id="health-json" class="code-box">正在讀取後端健康檢查資訊…</pre>
+    </section>
+  </main>
+
+  <!-- 畫面 B：登入後主工作台（依 L1~L4 自動分流） -->
+  <main id="screen-app" class="container hidden">
+    <nav id="role-tabs" class="tab-bar"></nav>
+
+    <section id="view-counter" class="view-panel hidden"></section>
+    <section id="view-staff" class="view-panel hidden"></section>
+    <section id="view-boss" class="view-panel hidden"></section>
+  </main>
+
+  <!-- 模組載入順序：核心層 -> 櫃台模組(5-2) -> 師傅與闆娘模組(5-3) -->
+  <script src="./app_core.js"></script>
+  <script src="./view_counter.js"></script>
+  <script src="./view_staff_boss.js"></script>
+</body>
+</html>
